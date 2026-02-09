@@ -1,0 +1,94 @@
+# MLC-LLM REST API Serving Configuration
+# ========================================
+# This file contains the default configuration for launching the MLC-LLM REST server.
+# Customize these values based on your deployment scenario.
+
+# ---- Model Settings ----
+model:
+  # Path to the model directory or HuggingFace model identifier.
+  # Examples:
+  #   - "HF://mlc-ai/Llama-3-8B-Instruct-q4f16_1-MLC"
+  #   - "./dist/Llama-3-8B-Instruct-q4f16_1-MLC"
+  path: "HF://mlc-ai/Llama-3-8B-Instruct-q4f16_1-MLC"
+
+  # Optional: path to a pre-compiled model library (.so/.dylib/.dll).
+  # If omitted, MLC-LLM will JIT-compile the model on first load.
+  model_lib: null
+
+  # Device for inference: "auto", "cuda", "cuda:0", "metal", "vulkan", "rocm"
+  device: "auto"
+
+# ---- Server Settings ----
+server:
+  host: "127.0.0.1"
+  port: 8000
+
+  # Engine mode: "local", "interactive", or "server"
+  #   - local:       Conservative memory, up to 4 concurrent sequences (development)
+  #   - interactive:  Single sequence, lowest latency (single-user)
+  #   - server:      Maximize GPU memory and concurrency (production)
+  mode: "local"
+
+  # Enable debug endpoints (/debug/dump_event_trace, /debug/cuda_profiler_*, etc.)
+  enable_debug: false
+
+  # Enable request-level tracing (Chrome Trace format)
+  enable_tracing: false
+
+# ---- CORS Settings ----
+cors:
+  allow_credentials: false
+  allow_origins: ["*"]
+  allow_methods: ["*"]
+  allow_headers: ["*"]
+
+# ---- Engine Overrides ----
+# These override the mode defaults. Set to null to use mode defaults.
+engine:
+  # Maximum number of concurrent sequences in KV cache
+  max_num_sequence: null
+
+  # Maximum total tokens across all sequences in KV cache
+  max_total_sequence_length: null
+
+  # Maximum tokens for a single sequence
+  max_single_sequence_length: null
+
+  # Maximum tokens in a single prefill step
+  prefill_chunk_size: null
+
+  # Fraction of GPU memory to use (0.0 - 1.0)
+  gpu_memory_utilization: null
+
+  # Number of GPUs for tensor parallelism
+  tensor_parallel_shards: null
+
+  # Number of pipeline parallel stages
+  pipeline_parallel_stages: null
+
+  # JIT optimization level: "O0", "O1", "O2", "O3"
+  opt: null
+
+# ---- Advanced Features ----
+advanced:
+  # Speculative decoding: "disable", "small_draft", "eagle", "medusa"
+  speculative_mode: "disable"
+  spec_draft_length: null
+  spec_tree_width: null
+
+  # Prefix caching: "disable" or "radix"
+  prefix_cache_mode: "radix"
+  prefix_cache_max_num_recycling_seqs: null
+
+  # Prefill mode: "chunked" or "hybrid"
+  prefill_mode: "hybrid"
+
+  # Sliding window attention
+  sliding_window_size: null
+  attention_sink_size: null
+  max_history_size: null
+
+# ---- Additional Models ----
+# Serve multiple models simultaneously. Each entry is either a model path string
+# or a [model_path, model_lib] pair.
+additional_models: []
